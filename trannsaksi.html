@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - Kawan Lamo</title>
+    <link rel="stylesheet" href="css/transaksi.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>KAWAN LAMO</h2>
+        <p class="sidebar-label">KASIR PANEL</p>
+
+        <nav>
+            <a href="kasir.html">Dashboard</a>
+            <a href="trannsaksi.html" class="active">Transaksi Baru</a>
+            <a href="riwayat.html">Riwayat Transaksi</a>
+            <a href="index.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Transaksi Baru</h2>
+            <span>Petugas Kasir</span>
+        </header>
+
+        <section class="content-card">
+            <h2>Informasi Pesanan</h2>
+
+            <div class="form-group">
+                <label>Nama Pelanggan</label>
+               <input type="text" id="namaPelanggan" placeholder="Masukkan nama pelanggan">
+            </div>
+
+            <div class="form-group">
+                <label>Tanggal Transaksi</label>
+               <input type="date" id="tanggalTransaksi">
+            </div>
+
+            <h2 class="section-heading">Daftar Menu</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Menu</th>
+                            <th>Harga</th>
+                            <th>Jumlah</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+    <tr>
+        <td>1</td>
+        <td>Rendang</td>
+        <td>Rp 20.000</td>
+        <td><input type="number" class="jumlah-menu" data-harga="20000" min="0" value="0"></td>
+    </tr>
+
+    <tr>
+        <td>2</td>
+        <td>Ayam Goreng</td>
+        <td>Rp 18.000</td>
+        <td><input type="number" class="jumlah-menu" data-harga="18000" min="0" value="0"></td>
+    </tr>
+
+    <tr>
+        <td>3</td>
+        <td>Gulai Ayam</td>
+        <td>Rp 17.000</td>
+        <td><input type="number" class="jumlah-menu" data-harga="17000" min="0" value="0"></td>
+    </tr>
+
+    <tr>
+        <td>4</td>
+        <td>Es Teh Manis</td>
+        <td>Rp 5.000</td>
+        <td><input type="number" class="jumlah-menu" data-harga="5000" min="0" value="0"></td>
+    </tr>
+</tbody>
+                </table>
+            </div>
+
+            <div class="payment-summary">
+                <h3>Total Pembayaran</h3>
+                <h1 id="totalPembayaran">Rp 0</h1>
+                <p>Metode Pembayaran</p>
+
+                <select>
+                    <option>Tunai</option>
+                    <option>Transfer</option>
+                    <option>QRIS</option>
+                </select>
+
+                <div class="table-action">
+                    <button type="button" class="add-button" onclick="prosesPembayaran()">
+    Proses Pembayaran
+</button>
+                    <a href="riwayat.html" class="history-link">Lihat Riwayat</a>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script>
+    const inputJumlah = document.querySelectorAll(".jumlah-menu");
+    const totalPembayaran = document.getElementById("totalPembayaran");
+
+    function hitungTotal() {
+        let total = 0;
+
+        inputJumlah.forEach(function(input) {
+            let jumlah = parseInt(input.value) || 0;
+            let harga = parseInt(input.dataset.harga);
+
+            if (jumlah < 0) {
+                jumlah = 0;
+                input.value = 0;
+            }
+
+            total += jumlah * harga;
+        });
+
+        totalPembayaran.textContent = "Rp " + total.toLocaleString("id-ID");
+    }
+
+    inputJumlah.forEach(function(input) {
+        input.addEventListener("input", hitungTotal);
+    });
+
+    function prosesPembayaran() {
+    const nama = document.getElementById("namaPelanggan").value;
+    const tanggal = document.getElementById("tanggalTransaksi").value;
+    const total = document.getElementById("totalPembayaran").textContent;
+    const metode = document.querySelector(".payment-summary select").value;
+
+    let pesanan = [];
+    let totalAngka = 0;
+
+    inputJumlah.forEach(function(input) {
+        const jumlah = parseInt(input.value) || 0;
+
+        if (jumlah > 0) {
+            const baris = input.closest("tr");
+            const menu = baris.cells[1].textContent;
+            const harga = parseInt(input.dataset.harga);
+
+            pesanan.push({
+                menu: menu,
+                harga: harga,
+                jumlah: jumlah,
+                subtotal: harga * jumlah
+            });
+
+            totalAngka += harga * jumlah;
+        }
+    });
+
+    if (nama.trim() === "") {
+        alert("Nama pelanggan harus diisi!");
+        return;
+    }
+
+    if (pesanan.length === 0) {
+        alert("Silakan pilih menu terlebih dahulu!");
+        return;
+    }
+
+    if (tanggal === "") {
+        alert("Tanggal transaksi harus diisi!");
+        return;
+    }
+
+    const transaksi = {
+        id: "TRX" + Date.now(),
+        nama: nama,
+        tanggal: tanggal,
+        total: totalAngka,
+        metode: metode,
+        status: "Lunas",
+        pesanan: pesanan
+    };
+
+    const konfirmasi = confirm(
+        "Konfirmasi Pembayaran\n\n" +
+        "Pelanggan: " + nama +
+        "\nTotal: " + total +
+        "\nMetode: " + metode +
+        "\n\nLanjutkan pembayaran?"
+    );
+
+    if (!konfirmasi) return;
+
+    let riwayat = JSON.parse(localStorage.getItem("riwayatTransaksi")) || [];
+
+    riwayat.push(transaksi);
+
+    localStorage.setItem("riwayatTransaksi", JSON.stringify(riwayat));
+
+    alert("Pembayaran berhasil! Transaksi tersimpan.");
+
+    window.location.href = "riwayat.html";
+}
+
+</script>
+</body>
+</html>

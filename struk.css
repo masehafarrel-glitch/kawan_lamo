@@ -1,0 +1,89 @@
+/* RESET DAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: #f3eee7;
+    min-height: 100vh;
+}
+/* STRUK PEMBAYARAN */
+
+.receipt {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.receipt-header,
+.receipt-footer {
+    text-align: center;
+    line-height: 1.8;
+}
+
+.receipt-header h2 {
+    color: #8b2e16;
+    margin-bottom: 8px;
+}
+
+.receipt hr {
+    border: none;
+    border-top: 1px dashed #aaa;
+    margin: 20px 0;
+}
+
+.receipt-info p {
+    margin: 10px 0;
+}
+
+.receipt-table {
+    width: 100%;
+    font-size: 13px;
+}
+
+.receipt-table th {
+    background: #f3eee7;
+    color: #333;
+}
+
+.receipt-total {
+    text-align: right;
+    line-height: 2;
+}
+
+.receipt-total h3 {
+    color: #8b2e16;
+}
+
+.receipt-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+@media print {
+    .sidebar,
+    .topbar,
+    .receipt-actions {
+        display: none;
+    }
+
+    .dashboard,
+    .main-content {
+        display: block;
+        padding: 0;
+    }
+
+    .receipt {
+        box-shadow: none;
+        margin: 0 auto;
+    }
+}

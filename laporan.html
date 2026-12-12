@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penjualan - Kawan Lamo</title>
+    <link rel="stylesheet" href="css/laporan.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>KAWAN LAMO</h2>
+        <p class="sidebar-label">PEMILIK PANEL</p>
+
+        <nav>
+            <a href="pemilik.html">Dashboard</a>
+            <a href="riwayat.html">Riwayat Transaksi</a>
+            <a href="laporan.html" class="active">Laporan Penjualan</a>
+            <a href="index.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Laporan Penjualan</h2>
+            <span>Pemilik Rumah Makan</span>
+        </header>
+
+        <section class="content-card">
+
+            <h2>Ringkasan Penjualan</h2>
+            <p>Laporan penjualan Rumah Makan Kawan Lamo.</p>
+
+            <div class="report-filter">
+                <label for="periode">Pilih Periode:</label>
+                <select id="periode">
+                    <option>Hari Ini</option>
+                    <option>Minggu Ini</option>
+                    <option>Bulan Ini</option>
+                    <option>Tahun Ini</option>
+                </select>
+            </div>
+
+            <section class="stat-cards">
+
+                <div class="stat-card">
+                    <h3>Total Pendapatan</h3>
+                    <h1>Rp 5.750.000</h1>
+                    <p>Pendapatan bulan ini</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Transaksi</h3>
+                    <h1>185</h1>
+                    <p>Transaksi berhasil</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Menu Terjual</h3>
+                    <h1>420</h1>
+                    <p>Menu terjual</p>
+                </div>
+
+            </section>
+
+            <h2 class="section-heading">Daftar Penjualan Menu</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Menu</th>
+                            <th>Jumlah Terjual</th>
+                            <th>Total Pendapatan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Rendang</td>
+                            <td>120</td>
+                            <td>Rp 2.400.000</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Ayam Goreng</td>
+                            <td>100</td>
+                            <td>Rp 1.800.000</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Gulai Ayam</td>
+                            <td>80</td>
+                            <td>Rp 1.360.000</td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td>Es Teh Manis</td>
+                            <td>120</td>
+                            <td>Rp 600.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-total">
+                <h3>Total Pendapatan: Rp 6.160.000</h3>
+                <button class="add-button" onclick="window.print()">
+                    Cetak Laporan
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

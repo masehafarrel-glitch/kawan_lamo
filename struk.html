@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk Pembayaran - Kawan Lamo</title>
+    <link rel="stylesheet" href="css/struk.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>KAWAN LAMO</h2>
+        <p class="sidebar-label">KASIR PANEL</p>
+
+        <nav>
+            <a href="kasir.html">Dashboard</a>
+            <a href="trannsaksi.html">Transaksi Baru</a>
+            <a href="riwayat.html" class="active">Riwayat Transaksi</a>
+            <a href="index.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Struk Pembayaran</h2>
+            <span>Petugas Kasir</span>
+        </header>
+
+        <section class="receipt">
+
+            <div class="receipt-header">
+                <h2>KAWAN LAMO</h2>
+                <p>Rumah Makan Padang</p>
+                <p>Terima kasih telah berkunjung!</p>
+            </div>
+
+            <hr>
+
+            <div class="receipt-info">
+                <p>ID Transaksi: TRX001</p>
+                <p>Tanggal: 21 November 2026</p>
+                <p>Kasir: Andi</p>
+                <p>Pelanggan: Budi</p>
+            </div>
+
+            <hr>
+
+            <table class="receipt-table">
+                <tr>
+                    <th>Menu</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+
+                <tr>
+                    <td>Rendang</td>
+                    <td>1</td>
+                    <td>20.000</td>
+                </tr>
+
+                <tr>
+                    <td>Ayam Goreng</td>
+                    <td>1</td>
+                    <td>18.000</td>
+                </tr>
+
+                <tr>
+                    <td>Es Teh Manis</td>
+                    <td>1</td>
+                    <td>5.000</td>
+                </tr>
+            </table>
+
+            <hr>
+
+            <div class="receipt-total">
+                <h3>Total: Rp 43.000</h3>
+                <p>Pembayaran: Tunai</p>
+                <p>Status: LUNAS</p>
+            </div>
+
+            <hr>
+
+            <div class="receipt-footer">
+                <p>Terima kasih atas kunjungan Anda.</p>
+                <p>Selamat menikmati!</p>
+            </div>
+
+            <div class="receipt-actions">
+                <button class="add-button" onclick="window.print()">Cetak Struk</button>
+                <a href="riwayat.html" class="history-link">Kembali</a>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Transaksi - Kawan Lamo</title>
+    <link rel="stylesheet" href="css/detail-transaksi.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>KAWAN LAMO</h2>
+        <p class="sidebar-label">KASIR PANEL</p>
+
+        <nav>
+            <a href="kasir.html">Dashboard</a>
+            <a href="transaksi.html">Transaksi Baru</a>
+            <a href="riwayat.html" class="active">Riwayat Transaksi</a>
+            <a href="index.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Detail Transaksi</h2>
+            <span>Petugas Kasir</span>
+        </header>
+
+        <section class="content-card">
+
+            <h2>Informasi Transaksi</h2>
+
+            <div class="transaction-info">
+    <p><strong>ID Transaksi:</strong> <span id="idTransaksi"></span></p>
+    <p><strong>Nama Pelanggan:</strong> <span id="namaPelanggan"></span></p>
+    <p><strong>Tanggal:</strong> <span id="tanggalTransaksi"></span></p>
+    <p><strong>Metode Pembayaran:</strong> <span id="metodePembayaran"></span></p>
+    <p><strong>Status:</strong> <span id="statusTransaksi"></span></p>
+</div>
+
+            <h2 class="section-heading">Rincian Pesanan</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Menu</th>
+                            <th>Harga</th>
+                            <th>Jumlah</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rincianPesanan">
+</tbody>
+                </table>
+            </div>
+
+            <div class="payment-summary">
+                <h3>Total Pembayaran</h3>
+               <h1 id="totalPembayaran">Rp 0</h1>
+
+                <div class="table-action">
+                    <a href="struk.html" class="detail-button">Cetak Struk</a>
+                    <a href="riwayat.html" class="history-link">Kembali</a>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+<script>
+    const parameter = new URLSearchParams(window.location.search);
+    const id = parameter.get("id");
+
+    const riwayat = JSON.parse(
+        localStorage.getItem("riwayatTransaksi")
+    ) || [];
+
+    const transaksi = riwayat.find(function(data) {
+        return data.id === id;
+    });
+
+    if (transaksi) {
+        document.getElementById("idTransaksi").textContent = transaksi.id;
+        document.getElementById("namaPelanggan").textContent = transaksi.nama;
+        document.getElementById("tanggalTransaksi").textContent =
+            transaksi.tanggal.split("-").reverse().join("-");
+        document.getElementById("metodePembayaran").textContent = transaksi.metode;
+        document.getElementById("statusTransaksi").textContent = transaksi.status;
+
+        document.getElementById("totalPembayaran").textContent =
+            "Rp " + transaksi.total.toLocaleString("id-ID");
+
+        const tabel = document.getElementById("rincianPesanan");
+
+        transaksi.pesanan.forEach(function(item, index) {
+            const baris = document.createElement("tr");
+
+            const data = [
+                index + 1,
+                item.menu,
+                "Rp " + item.harga.toLocaleString("id-ID"),
+                item.jumlah,
+                "Rp " + item.subtotal.toLocaleString("id-ID")
+            ];
+
+            data.forEach(function(nilai) {
+                const kolom = document.createElement("td");
+                kolom.textContent = nilai;
+                baris.appendChild(kolom);
+            });
+
+            tabel.appendChild(baris);
+        });
+
+    } else {
+        document.querySelector(".content-card").innerHTML =
+            "<h2>Transaksi tidak ditemukan!</h2>" +
+            '<a href="riwayat.html">Kembali ke Riwayat</a>';
+    }
+</script>
+</body>
+</html>

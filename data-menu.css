@@ -1,0 +1,122 @@
+/* RESET DAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: #f3eee7;
+    min-height: 100vh;
+}
+/* DESAIN HALAMAN DATA MENU */
+.menu-page {
+    background: #f4f1ec;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.menu-container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.menu-header h1 {
+    color: #493323;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.menu-header p {
+    color: #777;
+}
+
+.menu-actions {
+    margin-bottom: 18px;
+}
+
+.add-button, .back-button {
+    background: #795333;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.menu-table th {
+    background: #795333;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.menu-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.menu-table tr:hover {
+    background: #faf6f0;
+}
+
+.available {
+    background: #e2f5e9;
+    color: #23834b;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.edit-button, .delete-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.edit-button {
+    background: #d99b35;
+}
+
+.delete-button {
+    background: #c94b45;
+}
+
+@media (max-width: 700px) {
+    .menu-page {
+        padding: 12px;
+    }
+
+    .menu-container {
+        padding: 15px;
+    }
+
+    .menu-header {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,186 @@
+/* RESET DAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: #f3eee7;
+    min-height: 100vh;
+}
+/* DASHBOARD */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #542719;
+    color: white;
+    padding: 25px 20px;
+}
+
+.sidebar h2 {
+    font-size: 23px;
+    margin-bottom: 35px;
+}
+
+.sidebar-label {
+    color: #d9b8a8;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 7px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #8b2e16;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar span {
+    color: #8b2e16;
+    font-weight: bold;
+}
+
+.welcome {
+    background: #8b2e16;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    margin-top: 10px;
+}
+
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.content-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.stat-card h1 {
+    color: #8b2e16;
+    margin: 15px 0;
+}
+
+.stat-card p,
+.management-item p {
+    color: #777;
+}
+
+.management {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.management-item {
+    background: #f8f3ee;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.management-item p {
+    margin: 12px 0 20px;
+}
+
+.management-item a {
+    display: inline-block;
+    background: #8b2e16;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.main-content footer {
+    text-align: center;
+    color: #999;
+    margin-top: 35px;
+}
+
+@media (max-width: 750px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .stat-cards,
+    .management {
+        grid-template-columns: 1fr;
+    }
+}
+/* DETAIL TRANSAKSI */
+
+.transaction-info {
+    background: #f8f3ee;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.transaction-info p {
+    margin: 12px 0;
+    color: #444;
+}
+
+.payment-summary .detail-button {
+    margin-top: 10px;
+}
+/* RIWAYAT TRANSAKSI */
+
+.detail-button {
+    display: inline-block;
+    background: #315b45;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.detail-button:hover {
+    background: #244432;
+}

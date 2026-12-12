@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Transaksi - Kawan Lamo</title>
+    <link rel="stylesheet" href="css/riwayat.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>KAWAN LAMO</h2>
+        <p class="sidebar-label">KASIR PANEL</p>
+
+        <nav>
+            <a href="kasir.html">Dashboard</a>
+            <a href="trannsaksi.html">Transaksi Baru</a>
+            <a href="riwayat.html" class="active">Riwayat Transaksi</a>
+            <a href="index.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Riwayat Transaksi</h2>
+            <span>Petugas Kasir</span>
+        </header>
+
+        <section class="content-card">
+            <h2>Daftar Riwayat Transaksi</h2>
+            <p>Informasi transaksi Rumah Makan Kawan Lamo.</p>
+
+            <div class="table-action">
+                <a href="transaksi.html" class="history-link">+ Transaksi Baru</a>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>ID Transaksi</th>
+                            <th>Nama Pelanggan</th>
+                            <th>Tanggal</th>
+                            <th>Total Pembayaran</th>
+                            <th>Metode</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelRiwayat">
+</tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script>
+    const tabel = document.getElementById("tabelRiwayat");
+
+    const riwayat = JSON.parse(
+        localStorage.getItem("riwayatTransaksi")
+    ) || [];
+
+    if (riwayat.length === 0) {
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="8">Belum ada transaksi.</td>
+            </tr>
+        `;
+    } else {
+        riwayat.forEach(function(data, index) {
+            const tanggal = data.tanggal.split("-").reverse().join("-");
+
+            tabel.innerHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${data.id}</td>
+                    <td>${data.nama}</td>
+                    <td>${tanggal}</td>
+                    <td>Rp ${data.total.toLocaleString("id-ID")}</td>
+                    <td>${data.metode}</td>
+                    <td>${data.status}</td>
+                    <td>
+                        <a href="detail_transaksi.html?id=${data.id}"
+                           class="detail-button">Detail</a>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>

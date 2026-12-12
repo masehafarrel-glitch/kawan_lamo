@@ -1,0 +1,123 @@
+/* RESET DAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: #f3eee7;
+    min-height: 100vh;
+}
+/* DESAIN HALAMAN DATA PENGGUNA */
+.user-page {
+    background: #f4f1ec;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.user-container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.user-header h1 {
+    color: #493323;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.user-header p {
+    color: #777;
+}
+
+.user-add, .user-back {
+    background: #795333;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.user-add {
+    margin-bottom: 18px;
+}
+
+.user-table-wrapper {
+    overflow-x: auto;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table th {
+    background: #795333;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.user-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.user-table tr:hover {
+    background: #faf6f0;
+}
+
+.user-active {
+    background: #e2f5e9;
+    color: #23834b;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.user-edit, .user-delete {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.user-edit {
+    background: #d99b35;
+}
+
+.user-delete {
+    background: #c94b45;
+}
+
+@media (max-width: 700px) {
+    .user-page {
+        padding: 12px;
+    }
+
+    .user-container {
+        padding: 15px;
+    }
+
+    .user-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}

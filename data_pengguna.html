@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pengguna - Kawan Lamo</title>
+    <link rel="stylesheet" href="css/data-pengguna.css">
+</head>
+<body class="user-page">
+
+<div class="user-container">
+    <div class="user-header">
+        <div>
+            <h1>Daftar Pengguna Sistem</h1>
+            <p>Kelola akun pengguna Rumah Makan Kawan Lamo.</p>
+        </div>
+        <a href="admin.html" class="user-back">Kembali</a>
+    </div>
+
+    <button class="user-add" onclick="tambahPengguna()">
+        + Tambah Pengguna
+    </button>
+
+    <div class="user-table-wrapper">
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Pengguna</th>
+                    <th>Username</th>
+                    <th>Hak Akses</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="daftarPengguna">
+                <tr>
+                    <td>1</td>
+                    <td>Administrator</td>
+                    <td>admin</td>
+                    <td>Admin</td>
+                    <td><span class="user-active">Aktif</span></td>
+                    <td>
+                        <button class="user-edit" onclick="editPengguna(this)">Edit</button>
+                        <button class="user-delete" onclick="hapusPengguna(this)">Hapus</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Andi</td>
+                    <td>kasir01</td>
+                    <td>Kasir</td>
+                    <td><span class="user-active">Aktif</span></td>
+                    <td>
+                        <button class="user-edit" onclick="editPengguna(this)">Edit</button>
+                        <button class="user-delete" onclick="hapusPengguna(this)">Hapus</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Budi</td>
+                    <td>pemilik01</td>
+                    <td>Pemilik</td>
+                    <td><span class="user-active">Aktif</span></td>
+                    <td>
+                        <button class="user-edit" onclick="editPengguna(this)">Edit</button>
+                        <button class="user-delete" onclick="hapusPengguna(this)">Hapus</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function tambahPengguna() {
+    let nama = prompt("Masukkan nama pengguna:");
+    if (nama === null || !nama.trim()) return;
+
+    let username = prompt("Masukkan username:");
+    if (username === null || !username.trim()) return;
+
+    let akses = prompt("Masukkan hak akses (Admin/Kasir/Pemilik):");
+    if (akses === null || !akses.trim()) return;
+
+    akses = akses.trim();
+    if (!["Admin", "Kasir", "Pemilik"].includes(akses)) {
+        alert("Hak akses harus Admin, Kasir, atau Pemilik.");
+        return;
+    }
+
+    let tabel = document.getElementById("daftarPengguna");
+    let baris = tabel.insertRow();
+
+    let nomor = tabel.rows.length;
+    baris.innerHTML = `
+        <td>${nomor}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><span class="user-active">Aktif</span></td>
+        <td>
+            <button class="user-edit" onclick="editPengguna(this)">Edit</button>
+            <button class="user-delete" onclick="hapusPengguna(this)">Hapus</button>
+        </td>
+    `;
+
+    baris.cells[1].textContent = nama;
+    baris.cells[2].textContent = username;
+    baris.cells[3].textContent = akses;
+}
+
+function editPengguna(tombol) {
+    let baris = tombol.closest("tr");
+
+    let nama = prompt("Ubah nama pengguna:", baris.cells[1].textContent);
+    if (nama === null || !nama.trim()) return;
+
+    let username = prompt("Ubah username:", baris.cells[2].textContent);
+    if (username === null || !username.trim()) return;
+
+    let akses = prompt("Ubah hak akses (Admin/Kasir/Pemilik):", baris.cells[3].textContent);
+    if (akses === null || !akses.trim()) return;
+
+    akses = akses.trim();
+    if (!["Admin", "Kasir", "Pemilik"].includes(akses)) {
+        alert("Hak akses tidak valid.");
+        return;
+    }
+
+    baris.cells[1].textContent = nama;
+    baris.cells[2].textContent = username;
+    baris.cells[3].textContent = akses;
+}
+
+function hapusPengguna(tombol) {
+    if (confirm("Yakin ingin menghapus pengguna ini?")) {
+        tombol.closest("tr").remove();
+
+        let tabel = document.getElementById("daftarPengguna");
+        for (let i = 0; i < tabel.rows.length; i++) {
+            tabel.rows[i].cells[0].textContent = i + 1;
+        }
+    }
+}
+</script>
+
+</body>
+</html>
